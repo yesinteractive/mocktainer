@@ -133,7 +133,8 @@ if (function_exists('get_magic_quotes_gpc') && get_magic_quotes_gpc())
   ini_set('magic_quotes_gpc', 0);
 }
   
-if(function_exists('set_magic_quotes_runtime') && get_magic_quotes_runtime()) set_magic_quotes_runtime(false); // Remove - magic quotes was removed in PHP 7.4
+// PHP 8.0+ removed magic quotes functions entirely
+if(function_exists('set_magic_quotes_runtime') && function_exists('get_magic_quotes_runtime') && get_magic_quotes_runtime()) set_magic_quotes_runtime(false);
 
 # C. Disable error display
 #    by default, no error reporting; it will be switched on later in run().
@@ -551,7 +552,7 @@ function env($reset = null)
     {
       // handle PUT/POST requests which have JSON in request body
            $content = file_get_contents('php://input');
-      if (json_decode($content) == NULL) return $env;
+      if (json_decode($content) === null) return $env;
       else $GLOBALS[$varname] = json_decode(($content), true);
     }
     elseif($method == 'PUT' || $method == 'DELETE')
