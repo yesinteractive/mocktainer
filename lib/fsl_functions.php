@@ -513,11 +513,11 @@ function fsl_curl(
         //no auth
     }
     
-    //merge headeer arrays if customheader set and set headers 
-    if ($customheader == NULL){
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers); 
+    //merge headeer arrays if customheader set and set headers
+    if ($customheader === null){
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
     } else {
-        curl_setopt($ch, CURLOPT_HTTPHEADER, array_merge($headers,$customheader)); 
+        curl_setopt($ch, CURLOPT_HTTPHEADER, array_merge($headers,$customheader));
     }               
                 
     $output = curl_exec($ch);
